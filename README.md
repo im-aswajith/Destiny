@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffd6e7,50:d9d4ff,100:bfe9ff&height=210&section=header&text=Destiny&fontSize=76&fontColor=51445f&animation=fadeIn&fontAlignY=36&desc=your%20tiny%20offline%20desktop%20companion&descAlignY=58&descSize=18" width="100%" alt="Destiny banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffd6e7,50:d9d4ff,100:bfe9ff&height=210&section=header&text=destiny&fontSize=76&fontColor=51445f&animation=fadeIn&fontAlignY=36&desc=your%20tiny%20offline%20desktop%20companion&descAlignY=58&descSize=18" width="100%" alt="Destiny banner" />
 
 <a href="https://github.com/im-aswajith">
   <img src="https://readme-typing-svg.demolab.com?font=Quicksand&weight=600&size=21&pause=1200&color=B78BCB&center=true&vCenter=true&width=650&lines=Hello%2C+I'm+Aswajith+%F0%9F%8C%B7;Meet+Destiny+%E2%80%94+your+offline+desktop+agent;A+little+AI+magic%2C+right+on+your+Windows+PC+%E2%9C%A8" alt="Typing introduction" />
@@ -11,7 +11,7 @@
 [![Python](https://img.shields.io/badge/Python-3.x-9B8AC4?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Ollama](https://img.shields.io/badge/Powered%20by-Ollama-8C79B8?style=for-the-badge)](https://ollama.com/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-A6A0D8?style=for-the-badge&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
-[![License](https://img.shields.io/badge/License%20MIT%20-F2A7C3?style=for-the-badge)](#license)
+[![License](https://img.shields.io/badge/License-Add%20your%20license-F2A7C3?style=for-the-badge)](#license)
 
 **A small, local-first AI desktop assistant that turns natural-language requests into mouse, keyboard, and window actions.**
 
@@ -300,7 +300,7 @@ Please keep changes focused and document any new dependencies or supported actio
 
 ## 📄 License
 
-No license is specified in the project source provided here. Add a license file (for example, `LICENSE`) and update this section before presenting the project as open source.
+This project is licensed under the **MIT License**. You are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to the conditions in the [LICENSE](LICENSE) file.
 
 ---
 

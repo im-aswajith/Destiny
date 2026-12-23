@@ -11,7 +11,7 @@
 [![Python](https://img.shields.io/badge/Python-3.x-9B8AC4?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Ollama](https://img.shields.io/badge/Powered%20by-Ollama-8C79B8?style=for-the-badge)](https://ollama.com/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-A6A0D8?style=for-the-badge&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
-[![License](https://img.shields.io/badge/License-F2A7C3?style=for-the-badge)](#license)
+[![License](https://img.shields.io/badge/License%20MIT%20-F2A7C3?style=for-the-badge)](#license)
 
 **A small, local-first AI desktop assistant that turns natural-language requests into mouse, keyboard, and window actions.**
 

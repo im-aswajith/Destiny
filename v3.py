@@ -16,7 +16,7 @@ from pynput.keyboard import Key, Controller as KeyboardController
 from pynput.mouse import Button, Controller as MouseController
 
 MODEL = "lfm3:1.7b"
-THINKING_ENABLED = False
+THINKING_ENABLED = True
 MAX_JSON_RETRIES = 2
 DEFAULT_SEARCH_ROOTS = [
     str(Path.home()),

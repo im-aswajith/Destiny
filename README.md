@@ -1,317 +1,343 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffd6e7,50:d9d4ff,100:bfe9ff&height=210&section=header&text=Destiny&fontSize=76&fontColor=51445f&animation=fadeIn&fontAlignY=36&desc=your%20tiny%20offline%20desktop%20companion&descAlignY=58&descSize=18" width="100%" alt="Destiny banner" />
+# ⚡ Destiny
 
-<a href="https://github.com/im-aswajith">
-  <img src="https://readme-typing-svg.demolab.com?font=Quicksand&weight=600&size=21&pause=1200&color=B78BCB&center=true&vCenter=true&width=650&lines=Hello%2C+I'm+Aswajith+%F0%9F%8C%B7;Meet+Destiny+%E2%80%94+your+offline+desktop+agent;A+little+AI+magic%2C+right+on+your+Windows+PC+%E2%9C%A8" alt="Typing introduction" />
-</a>
+### Offline Windows Desktop Agent — Powered by Local LLMs
 
-<br/>
+**Natural language → real mouse, keyboard, windows & files.**  
+No cloud. No telemetry. Full control on your machine.
 
-[![Python](https://img.shields.io/badge/Python-3.x-9B8AC4?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Ollama](https://img.shields.io/badge/Powered%20by-Ollama-8C79B8?style=for-the-badge)](https://ollama.com/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-A6A0D8?style=for-the-badge&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
-[![License](https://img.shields.io/badge/License-MIT%20-F2A7C3?style=for-the-badge)](#license)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Windows](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
+[![Ollama](https://img.shields.io/badge/LLM-Ollama-000000?style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Experimental-orange?style=for-the-badge)](https://github.com/im-aswajith/Destiny)
 
-**A small, local-first AI desktop assistant that turns natural-language requests into mouse, keyboard, and window actions.**
+[![GitHub](https://img.shields.io/badge/GitHub-im--aswajith%2FDestiny-181717?style=for-the-badge&logo=github)](https://github.com/im-aswajith/Destiny.git)
 
-[About](#-about) · [Features](#-features) · [Setup](#-getting-started) · [Commands](#-commands) · [Safety](#-safety-first)
+<br>
 
-<br/>
+```text
+  ██████╗ ███████╗███████╗████████╗██╗███╗   ██╗██╗   ██╗
+  ██╔══██╗██╔════╝██╔════╝╚══██╔══╝██║████╗  ██║╚██╗ ██╔╝
+  ██║  ██║█████╗  ███████╗   ██║   ██║██╔██╗ ██║ ╚████╔╝ 
+  ██║  ██║██╔══╝  ╚════██║   ██║   ██║██║╚██╗██║  ╚██╔╝  
+  ██████╔╝███████╗███████║   ██║   ██║██║ ╚████║   ██║   
+  ╚═════╝ ╚══════╝╚══════╝   ╚═╝   ╚═╝╚═╝  ╚═══╝   ╚═╝   
+```
 
-<img src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/rainbow.png" alt="" width="100%"/>
+**Speak. Plan. Execute.**
 
 </div>
 
-## 🌷 About
+---
 
-**Destiny** is an offline terminal-based desktop agent for Windows 10 and Windows 11. It uses a locally hosted language model through [Ollama](https://ollama.com/) to understand what you ask, produce a structured action plan, and carry out that plan on your desktop.
+## ✨ What is Destiny?
 
-Instead of navigating every little thing yourself, you can type a request in everyday language. Destiny asks the local model for actions, then uses Python desktop-automation libraries to perform them.
+**Destiny** is an **offline-first Windows desktop agent**. You type ordinary English (or Chinese) instructions; a local language model plans a sequence of actions; the agent drives the real desktop — launching apps, focusing windows, typing text, saving files, opening Settings pages, fixing grammar in the current document, taking screenshots, and more.
 
-> 💗 Built to keep the experience simple, local, and a little magical.
+Everything runs on **your PC**. No API keys. No cloud inference required for the control loop (only a local Ollama model).
 
-### ✨ What happens behind the scenes?
+---
 
-```text
-       Your request
-            │
-            ▼
-   Destiny terminal interface
-            │
-            ▼
-      Local Ollama model
-            │
-            ▼
-    Structured JSON action plan
-            │
-            ▼
-    Python action executor
-            │
-      ┌─────┼─────────┐
-      ▼     ▼         ▼
-    Mouse Keyboard  Windows
+## 🏗 Architecture
+
+<p align="center">
+  <img src="Extra/architecture.png" alt="Destiny Architecture" width="85%" />
+</p>
+
+<p align="center"><em>High-level flow: User → Planner (Ollama) → Action Executor → Windows Desktop</em></p>
+
+| Layer | Responsibility |
+|--------|----------------|
+| **main.py** | Interactive loop, runtime commands (`:think`, `:state`, `:help`) |
+| **config.py** | Model name, URIs, app aliases, safety flags — **the only file you should edit** |
+| **ai/** | System prompt, JSON extraction, plan corrections (settings / screenshots / ai_fix) |
+| **automation/** | Mouse, keyboard, windows, launches, files, clipboard, action runner |
+| **features/** | AI text/code editor for the active window, screenshot capture |
+
+---
+
+## 🚀 Features
+
+| Feature | Description |
+|---------|-------------|
+| 🗣 **Natural language** | “Open Notepad and write a short note on quantum computing” |
+| 🪟 **Window control** | Launch, focus, minimize, maximize, move, resize, close |
+| ⌨️ **Keyboard & mouse** | Type, hotkeys, click, drag, scroll |
+| 📁 **Files** | Search, create, write, Save-As with conflict prompt |
+| ⚙️ **Windows Settings** | Direct `ms-settings:` URIs (Privacy, Bluetooth, Update, …) — no fragile Ctrl+F |
+| 📸 **Screenshots** | Full-screen capture to Desktop / Documents / custom path |
+| ✍️ **AI fix** | Grammar, code, professional tone, concise/expand on the **current window** |
+| 📋 **Clipboard** | Reliable Unicode get/set via PowerShell |
+| 🛡️ **Safe shell** | Dangerous PowerShell patterns blocked by default |
+| 🧠 **Local LLM** | Ollama only — works offline once the model is pulled |
+
+---
+
+## ⚠️ Disclaimer & Warning
+
+> **READ THIS BEFORE USING DESTINY**
+
+- Destiny **controls your real mouse, keyboard, and applications**. It can type, click, open programs, and modify files on your machine.
+- The authors and contributors are **not responsible** for any data loss, system damage, unintended actions, security incidents, or any other consequences arising from the use of this software.
+- Use it **at your own risk**. Prefer a test account or a VM while learning.
+- Never run untrusted natural-language commands that could delete data, change system settings you do not understand, or expose credentials.
+- This project is **experimental**. Behavior depends on the local model quality, window titles, and your Windows configuration.
+- By using Destiny you agree that you alone are responsible for the outcomes of the actions it performs.
+
+**Permission policy for contributors / users**
+
+- ✅ You **may** edit **`config.py`** (model name, paths, aliases, safety flags).
+- ❌ Do **not** modify core modules (`main.py`, `ai/`, `automation/`, `features/`) unless you are intentionally forking and maintaining your own version. Changing those files can break planning, safety checks, and execution.
+
+---
+
+## 📋 Requirements
+
+| Item | Notes |
+|------|--------|
+| **OS** | Windows 10 / 11 |
+| **Python** | 3.10 or newer |
+| **Ollama** | Local LLM runtime |
+| **Model** | Default: `lfm3:1.7b` (change in `config.py`) |
+| **Packages** | See `requirements.txt` |
+
+---
+
+## 🛠 Installation (Windows) — Step by step
+
+### 1. Install Python
+
+1. Download the latest **Windows installer** from [python.org](https://www.python.org/downloads/).
+2. Run the installer.
+3. **Check** “Add python.exe to PATH”.
+4. Finish installation, then open a new **Command Prompt** or **PowerShell** and verify:
+
+```powershell
+python --version
+pip --version
 ```
 
-## 🪄 Features
+### 2. Install Ollama
 
-- **Natural-language control** — describe what you want in plain language.
-- **Local model inference** — sends prompts to an Ollama model running on your machine.
-- **Mouse automation** — click, right-click, double-click, move, and scroll.
-- **Keyboard automation** — type text and send keyboard shortcuts.
-- **Window management** — focus, minimize, maximize, restore, and close windows by title.
-- **Application launching** — supports common Windows apps, UWP app URI shortcuts, executable names, and a `Win + R` fallback.
-- **Optional reasoning mode** — toggle the model's thinking support while the program is running.
-- **PyAutoGUI failsafe** — moving the mouse to the top-left corner can trigger PyAutoGUI's emergency stop.
+1. Go to [https://ollama.com/download](https://ollama.com/download) and download **Ollama for Windows**.
+2. Install and start Ollama (it runs in the system tray).
+3. Open a terminal and pull the model used by Destiny (default):
 
-## 🧰 Tech stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Main application and action orchestration |
-| Ollama | Runs the language model locally |
-| `lfm3:1.7b` | Model configured in the project |
-| PyAutoGUI | Mouse, keyboard, and scrolling automation |
-| PyGetWindow | Finds and manages desktop windows |
-| pynput | Keyboard and mouse controller setup |
-
-## 🚀 Getting started
-
-### 1. Requirements
-
-- Windows 10 or Windows 11
-- Python 3.x
-- [Ollama for Windows](https://ollama.com/download)
-- Enough available memory and storage to run the selected local model
-
-### 2. Clone the repository
-
-```bash
-git clone https://github.com/im-aswajith/destiny.git
-cd destiny
-```
-
-### 3. Install Python dependencies
-
-```bash
-python -m pip install ollama pyautogui pygetwindow pynput
-```
-
-### 4. Download the model
-
-Install and start Ollama, then pull the model used by the project:
-
-```bash
+```powershell
 ollama pull lfm3:1.7b
 ```
 
-Make sure the Ollama service is running before starting Destiny.
+> If you prefer another model, pull it and set `MODEL = "your-model:tag"` in **`config.py` only**.
 
-### 5. Run Destiny
+Verify:
 
-If your Python file is named `v2.py`, run:
-
-```bash
-python v2.py
+```powershell
+ollama list
+ollama run lfm3:1.7b "Say hello in one sentence."
 ```
 
-You should see the Destiny terminal prompt:
+### 3. Get Destiny
+
+```powershell
+git clone https://github.com/im-aswajith/Destiny.git
+cd Destiny
+```
+
+Or download the ZIP from GitHub and extract it, then open a terminal in the project folder.
+
+### 4. Create a virtual environment (recommended)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks scripts:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+### 5. Install Python dependencies
+
+```powershell
+pip install -r requirements.txt
+```
+
+Dependencies include: `ollama`, `pyautogui`, `pygetwindow`, `pynput`, `Pillow`.
+
+### 6. (Optional) Tune settings — **config.py only**
+
+Open **`config.py`** and adjust if needed:
+
+- `MODEL` — Ollama model name  
+- `THINKING_ENABLED` — default thinking toggle  
+- `SAFE_SHELL` — keep `True` unless you know what you are doing  
+- App aliases / UWP URI map only if you need custom apps or Settings pages  
+
+Do **not** edit `main.py` or other package files for normal use.
+
+### 7. Run Destiny
+
+```powershell
+python main.py
+```
+
+You should see a banner and the prompt:
 
 ```text
-============================================================
-  Offline Desktop Agent  |  model: lfm3:1.7b
-  Thinking: OFF   (toggle with :think on / :think off)
-  Type natural language or commands (exit / quit to stop)
-============================================================
-
 agent>
 ```
 
-Now enter a desktop task in natural language. Keep requests clear and specific, especially when asking Destiny to interact with windows or screen coordinates.
+Type natural language commands. Use `exit` or `quit` to stop.  
+Runtime helpers: `:help`, `:state`, `:think on`, `:think off`.
 
-## 💬 Commands
+---
 
-### Everyday requests
+## 🧪 Quick test examples
 
-Examples of requests you can type at the `agent>` prompt:
+Try these one by one after `python main.py`. Watch the console for the planned actions.
 
-```text
-Open Notepad
-Open calculator
-Launch Chrome
-Type hello world
-Minimize Chrome
-Restore Notepad
-Scroll down
-```
-
-These are examples of natural-language prompts, not guaranteed command aliases. The local model decides which supported actions to return.
-
-### Built-in runtime commands
-
-| Command | What it does |
-|---|---|
-| `:think` | Shows whether thinking mode is enabled |
-| `:think on` | Enables thinking mode |
-| `:think off` | Disables thinking mode |
-| `exit`, `quit`, or `q` | Exits Destiny |
-
-### Supported action types
-
-The model is instructed to return JSON containing an `actions` list. The executor supports:
-
-| Action | Required fields / purpose |
-|---|---|
-| `launch` / `open` | `app` — launch an application |
-| `click` | `x`, `y` — left-click a screen coordinate |
-| `right_click` | `x`, `y` — right-click a screen coordinate |
-| `double_click` | `x`, `y` — double-click a screen coordinate |
-| `move` | `x`, `y` — move the pointer |
-| `type` | `text` — type text |
-| `hotkey` | `keys` — press a keyboard shortcut |
-| `minimize` | `title` — minimize a matching window |
-| `maximize` | `title` — maximize a matching window |
-| `restore` | `title` — restore a matching window |
-| `close` | `title` — close a matching window |
-| `focus` | `title` — activate a matching window |
-| `scroll` | `clicks` — scroll; negative values scroll down |
-| `wait` | `seconds` — pause before the next action |
-| `speak` | `text` — print a message in the terminal |
-
-## ⚙️ Configuration
-
-The main settings are near the top of the Python file:
-
-```python
-MODEL = "lfm3:1.7b"
-THINKING_ENABLED = False
-```
-
-- Change `MODEL` to the name of a model available in your Ollama installation.
-- `THINKING_ENABLED` controls whether the app requests and prints the model's optional reasoning field.
-- You can also switch thinking mode during a session with `:think on` and `:think off`.
-
-The program uses a low temperature (`0.1`) to encourage more consistent structured action output.
-
-## 🪟 Application launching
-
-Destiny attempts to launch applications in this order:
-
-1. **Known Windows URI protocols** — for apps such as Settings, Microsoft Store, Camera, Photos, Clock, Calendar, and Mail.
-2. **Direct executable launch** — tries known executable aliases or the supplied application name.
-3. **Run dialog fallback** — opens the Windows Run dialog with `Win + R` and enters the requested app name.
-
-The exact result depends on your Windows installation, installed applications, PATH configuration, and permissions.
-
-## 🛡️ Safety first
-
-Desktop automation can affect real files, windows, and applications. Please use Destiny thoughtfully.
-
-- **Stay nearby.** Watch what the agent does, especially when testing a new prompt.
-- **Avoid sensitive tasks.** Do not use it for banking, purchases, password entry, account changes, or other high-impact actions.
-- **Be careful with `close`.** Closing a window may discard unsaved work.
-- **Understand coordinate clicks.** A click is sent to a screen position; the wrong position can trigger an unintended action.
-- **Keep the failsafe enabled.** PyAutoGUI's failsafe is enabled in the project. Moving the pointer to the top-left corner is its emergency-stop gesture.
-- **Use a trusted local model.** Model output is parsed and executed as actions, so unexpected or malformed output can cause errors or unintended behavior.
-- **Test in a safe environment.** Start with harmless actions and unsaved test documents.
-
-**Important:** Destiny currently executes the actions returned by the model without asking for per-action confirmation. The PyAutoGUI failsafe is useful, but it is not a complete safety system.
-
-## 🧩 Project structure
+### Basic app + typing
 
 ```text
-destiny/
-├── v2.py          # Main offline desktop agent
-└── README.md      # Project documentation
+open notepad and write a short note on what is quantum computing
 ```
 
-Your repository may contain additional files as the project grows.
+### Settings (direct page, not generic “settings”)
 
-## 🐛 Troubleshooting
-
-<details>
-<summary>Ollama connection or model errors</summary>
-
-- Confirm Ollama is installed and running.
-- Run `ollama list` and check that `lfm3:1.7b` is available.
-- Pull the model again with `ollama pull lfm3:1.7b` if needed.
-- Check that the `MODEL` value in the Python file matches the installed model name.
-
-</details>
-
-<details>
-<summary>Python says a module is missing</summary>
-
-Install the dependencies again:
-
-```bash
-python -m pip install --upgrade ollama pyautogui pygetwindow pynput
+```text
+open settings and go to privacy
 ```
 
-If you use a virtual environment, activate it before installing packages and running Destiny.
+```text
+open the bluetooth page in settings
+```
 
-</details>
+```text
+open settings and go to windows update
+```
 
-<details>
-<summary>An application does not launch</summary>
+### Screenshot
 
-- Check that the application is installed.
-- Try its executable name or a name Windows Search recognizes.
-- Check whether the app has a different executable or URI on your system.
+```text
+take a screenshot and save it to Desktop
+```
 
-</details>
+### File search
 
-<details>
-<summary>A window cannot be found</summary>
+```text
+find if there is any file called teslajordan.png in my system
+```
 
-Window actions search visible windows for a title containing the supplied text. Try a shorter, distinctive part of the window title and make sure the window is visible.
+### Save-As flow
 
-</details>
+```text
+open notepad, write a short explanation of quantum computing, save as quantum.txt on Desktop
+```
 
-<details>
-<summary>The model returns invalid JSON</summary>
+### AI fix (have a text window open first)
 
-Destiny expects the model to return a JSON object with an `actions` array. Try a shorter, more direct request, verify the model is available, or switch to a model that follows structured-output instructions reliably.
+1. Open Notepad, paste some text with typos.  
+2. Then:
 
-</details>
+```text
+fix the grammar mistake in the notepad
+```
 
-## 🗺️ Roadmap
+Or for code in VS Code:
 
-Ideas for future improvements:
+```text
+fix the code error in vscode
+```
 
-- [ ] Add a confirmation step before executing potentially destructive actions.
-- [ ] Add action-plan previews and an execution history.
-- [ ] Add configurable keyboard shortcuts and app aliases.
-- [ ] Add stronger JSON schema validation.
-- [ ] Add a dedicated configuration file.
-- [ ] Add automated tests for action parsing and execution.
-- [ ] Add clearer status messages and recovery options.
+### Read current content
+
+```text
+read what is in the notepad
+```
+
+### Runtime commands
+
+```text
+:state
+:think on
+:help
+```
+
+If actions run and windows/files behave as expected, Destiny is working on your machine.
+
+---
+
+## 📁 Project layout
+
+```text
+Destiny/
+├── main.py                 # Entry point & conversation loop
+├── config.py               # ★ Edit this for model & settings
+├── requirements.txt
+├── LICENSE
+├── README.md
+├── Extra/
+│   └── architecture.png    # Architecture diagram
+├── ai/
+│   ├── planner.py          # Ollama planning
+│   ├── prompts.py          # System prompt & few-shots
+│   ├── json_parser.py
+│   └── corrections.py      # Plan post-processing
+├── automation/
+│   ├── mouse_keyboard.py
+│   ├── windows.py
+│   ├── applications.py
+│   ├── files.py
+│   ├── clipboard.py
+│   └── executor.py
+└── features/
+    ├── ai_editor.py
+    └── screenshots.py
+```
+
+---
+
+## 🔒 Safety notes
+
+- `SAFE_SHELL = True` blocks known destructive PowerShell patterns.  
+- `ai_fix` refuses to paste into windows that look like terminals.  
+- Always review the printed action list when learning.  
+- Keep important work closed or saved before experimental commands.
+
+---
 
 ## 🤝 Contributing
 
-Suggestions, bug reports, and pull requests are welcome!
+Issues and PRs are welcome on [GitHub](https://github.com/im-aswajith/Destiny).
 
-1. Fork the repository.
-2. Create a branch for your change.
-3. Make your changes and test them on Windows.
-4. Open a pull request with a clear description of what changed.
+- Prefer changes limited to **`config.py`** or documentation unless you are improving core reliability with tests.  
+- Do not commit API keys or personal paths.
 
-Please keep changes focused and document any new dependencies or supported actions.
+---
 
 ## 📄 License
 
-This project is licensed under the **MIT License**. You are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to the conditions in the [LICENSE](LICENSE) file.
+This project is released under the **MIT License**. See the [LICENSE](LICENSE) file for the full text.
+
+---
+
+## 👤 Author
+
+**im-aswajith**  
+Repository: [https://github.com/im-aswajith/Destiny.git](https://github.com/im-aswajith/Destiny.git)
 
 ---
 
 <div align="center">
 
-### Made with Python, curiosity, and a little bit of magic 🌙
+**Use wisely. Stay offline. Own your desktop.**
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffd6e7,50:d9d4ff,100:bfe9ff&height=110&section=footer" width="100%" alt="Pastel footer" />
+<br>
 
-**[im-aswajith](https://github.com/im-aswajith) · [destiny](https://github.com/im-aswajith/destiny)**
-
-<sub>thanks for stopping by — have a lovely day! ✿</sub>
+Made for local-first automation on Windows.
 
 </div>
